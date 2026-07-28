@@ -25,7 +25,8 @@ export const LkpdDigital: React.FC<LkpdDigitalProps> = ({
     q1: '',
     q2: '',
     q3: '',
-    q4: ''
+    q4: '',
+    q5: ''
   });
 
   // Quiz State
@@ -49,13 +50,13 @@ export const LkpdDigital: React.FC<LkpdDigitalProps> = ({
   };
 
   const calculateScore = () => {
-    let score = 0;
+    let correctCount = 0;
     QUIZ_QUESTIONS.forEach(q => {
       if (userAnswers[q.id] === q.correctAnswer) {
-        score += 20; // 5 questions * 20 = 100
+        correctCount += 1;
       }
     });
-    return score;
+    return Math.round((correctCount / QUIZ_QUESTIONS.length) * 100);
   };
 
   const handlePrint = () => {
@@ -287,6 +288,34 @@ export const LkpdDigital: React.FC<LkpdDigitalProps> = ({
                 rows={3}
                 value={essayAnswers.q3}
                 onChange={(e) => handleEssayChange('q3', e.target.value)}
+                placeholder="Tuliskan jawaban Anda di sini secara rinci..."
+                className="w-full bg-slate-950 border border-slate-700 rounded p-2.5 text-xs text-slate-100 focus:outline-none focus:border-indigo-500 print:bg-white print:border-slate-400 print:text-black"
+              />
+            </div>
+
+            {/* Question 4 */}
+            <div className="bg-slate-900 border border-slate-700/80 rounded-lg p-3.5 print:bg-white print:border-slate-300">
+              <label className="block text-xs font-bold text-slate-200 mb-1.5 print:text-black leading-relaxed">
+                4. Sebutkan 3 perbedaan struktural mendasar antara sel Prokariotik (bakteri) dan sel Eukariotik (hewan/tumbuhan)! Mengapa sel prokariotik dapat tetap melakukan sintesis protein?
+              </label>
+              <textarea
+                rows={3}
+                value={essayAnswers.q4}
+                onChange={(e) => handleEssayChange('q4', e.target.value)}
+                placeholder="Tuliskan jawaban Anda di sini secara rinci..."
+                className="w-full bg-slate-950 border border-slate-700 rounded p-2.5 text-xs text-slate-100 focus:outline-none focus:border-indigo-500 print:bg-white print:border-slate-400 print:text-black"
+              />
+            </div>
+
+            {/* Question 5 */}
+            <div className="bg-slate-900 border border-slate-700/80 rounded-lg p-3.5 print:bg-white print:border-slate-300">
+              <label className="block text-xs font-bold text-slate-200 mb-1.5 print:text-black leading-relaxed">
+                5. Jelaskan perbedaan antara pembelahan Mitosis dan Meiosis ditinjau dari: (a) jenis sel tempat terjadinya, (b) jumlah sel anakan & set kromosom, dan (c) terjadinya peristiwa crossing-over!
+              </label>
+              <textarea
+                rows={3}
+                value={essayAnswers.q5}
+                onChange={(e) => handleEssayChange('q5', e.target.value)}
                 placeholder="Tuliskan jawaban Anda di sini secara rinci..."
                 className="w-full bg-slate-950 border border-slate-700 rounded p-2.5 text-xs text-slate-100 focus:outline-none focus:border-indigo-500 print:bg-white print:border-slate-400 print:text-black"
               />

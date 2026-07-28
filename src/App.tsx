@@ -1,16 +1,18 @@
 import React, { useState } from 'react';
-import { StudentInfo, ExperimentRecord } from './types';
+import { StudentInfo, ExperimentRecord, CellType } from './types';
 import { LearningObjectives } from './components/LearningObjectives';
 import { TheorySection } from './components/TheorySection';
 import { SimLabWorkbench } from './components/SimLabWorkbench';
 import { OrganelleExplorer } from './components/OrganelleExplorer';
+import { CellGeneticsExplorer } from './components/CellGeneticsExplorer';
 import { LkpdDigital } from './components/LkpdDigital';
 import { ReferencesSection } from './components/ReferencesSection';
 import { Target, BookOpen, FlaskConical, FileSpreadsheet, Dna, Sparkles, User } from 'lucide-react';
 
 export default function App() {
   // Navigation State
-  const [activeTab, setActiveTab] = useState<'tujuan' | 'materi' | 'simulasi' | 'organel' | 'lkpd'>('simulasi');
+  const [activeTab, setActiveTab] = useState<'tujuan' | 'materi' | 'simulasi' | 'organel' | 'genetika' | 'lkpd'>('simulasi');
+  const [cellType, setCellType] = useState<CellType>('hewan');
 
   // Student Identity State
   const [studentInfo, setStudentInfo] = useState<StudentInfo>({
@@ -116,6 +118,18 @@ export default function App() {
           </button>
 
           <button
+            onClick={() => setActiveTab('genetika')}
+            className={`flex items-center gap-2 px-3 py-1.5 rounded text-xs font-semibold transition-colors whitespace-nowrap ${
+              activeTab === 'genetika'
+                ? 'bg-indigo-600 text-white shadow-md'
+                : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
+            }`}
+          >
+            <Dna className="w-3.5 h-3.5" />
+            <span>Sintesis Protein & Pembelahan Sel</span>
+          </button>
+
+          <button
             onClick={() => setActiveTab('lkpd')}
             className={`flex items-center gap-2 px-3 py-1.5 rounded text-xs font-semibold transition-colors whitespace-nowrap relative ${
               activeTab === 'lkpd'
@@ -165,7 +179,11 @@ export default function App() {
         )}
 
         {activeTab === 'organel' && (
-          <OrganelleExplorer cellType="hewan" onCellTypeChange={() => {}} />
+          <OrganelleExplorer cellType={cellType} onCellTypeChange={setCellType} />
+        )}
+
+        {activeTab === 'genetika' && (
+          <CellGeneticsExplorer />
         )}
 
         {activeTab === 'lkpd' && (
